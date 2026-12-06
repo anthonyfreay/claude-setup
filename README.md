@@ -26,6 +26,9 @@ next to it only if you want the status line.
 5. **Flags overlaps:** lines in your own text that touch commits, pushes, Terraform, tests or tools are listed
    so you can reconcile them. Nothing is deleted.
 
+The generated rules also ask agents to hold commits, pushes and other outward-facing actions until you
+explicitly ask, to end with suggested replies when they need you, and to finish with a short summary.
+
 ## Managed environments
 
 If organization-managed files are present (`/Library/Application Support/ClaudeCode/`, `/etc/codex/`),

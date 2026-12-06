@@ -48,6 +48,9 @@ check "environment names the projects root" contains "$HOME/.claude/CLAUDE.md" "
 check "environment names the languages" contains "$HOME/.claude/CLAUDE.md" "Go, Terraform"
 check "repo setup check is included" contains "$HOME/.claude/CLAUDE.md" "setup-matt-pocock-skills"
 check "cloud guardrail is included" contains "$HOME/.claude/CLAUDE.md" "terraform apply"
+check "hold-unless-explicit rule is included" contains "$HOME/.claude/CLAUDE.md" "unless I explicitly ask for it in that message"
+check "suggested replies rule is included" contains "$HOME/.claude/CLAUDE.md" "suggested replies"
+check "summary rule is included" contains "$HOME/.claude/CLAUDE.md" "short summary"
 
 # Existing setup is kept; reruns replace the block
 new_home merge

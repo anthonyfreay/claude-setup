@@ -192,6 +192,10 @@ RULES
     fi
 
     cat <<'RULES'
+## Handoffs
+- Do not commit, push, publish, or delete or change anything outside this machine unless I explicitly ask for it in that message. Finish the local work, then stop and say what is waiting on me.
+- When you need a decision or are waiting on me, end with one to three suggested replies I can send as written, for example: Reply "commit and push".
+- End each task with a short summary: what changed, what was verified, and what is unverified, skipped or pending. Say so first if something is stuck.
 ## Before Writing Code
 - Read 3-5 similar files first to learn the local conventions.
 - Identify the existing testing pattern and error-handling approach, and follow them.
