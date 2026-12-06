@@ -67,6 +67,20 @@ printf -- '- Write everything in English: code, comments, docs, commits, errors,
 run >/dev/null 2>&1
 check "duplicate rule is skipped" [ "$(count_of "$HOME/.claude/CLAUDE.md" "Write everything in English")" = 1 ]
 
+# An agent that is not installed is skipped, not created
+new_home missing
+rm -rf "$HOME/.codex"
+run > "$sandbox/missing.txt" 2>&1
+check "missing agent folder is not created" [ ! -e "$HOME/.codex" ]
+check "missing agent is reported" contains "$sandbox/missing.txt" "not set up"
+check "installed agent is still written" contains "$HOME/.claude/CLAUDE.md" "BEGIN claude-setup"
+
+# Agents default to claude and codex
+new_home defaults
+sed -i '' "/AGENTS/d" "$answers"
+run >/dev/null 2>&1
+check "codex is written by default" contains "$HOME/.codex/AGENTS.md" "BEGIN claude-setup"
+
 # Dry run writes nothing
 new_home dry
 check "dry run succeeds" run --dry-run

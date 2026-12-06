@@ -100,10 +100,8 @@ ask_yes_no() {
 default_root="${PROJECTS_ROOT:-}"
 [ -z "$default_root" ] && { if [ -d "$HOME/Code" ]; then default_root="$HOME/Code"; else default_root="$PWD"; fi; }
 
-default_agents=""
-{ command -v claude >/dev/null || [ -d "$HOME/.claude" ]; } && default_agents="claude"
-{ command -v codex >/dev/null || [ -d "$HOME/.codex" ]; } && default_agents="${default_agents:+$default_agents }codex"
-[ -z "$default_agents" ] && default_agents="claude"
+# Claude Code and Codex are assumed to be set up already; a missing folder is reported and skipped.
+default_agents="claude codex"
 
 say "Assessing $default_root ..."
 repository_count=0
@@ -281,6 +279,10 @@ report_overlaps() {
 
 write_block() {
     local file="$1"
+    if [ ! -d "$(dirname "$file")" ]; then
+        say "Skipped $file: $(dirname "$file") does not exist, so that agent is not set up here."
+        return
+    fi
     local outside block rendered
     outside="$(mktemp)"; block="$(mktemp)"; rendered="$(mktemp)"
     [ -f "$file" ] && strip_block "$file" > "$outside" || : > "$outside"

@@ -1,7 +1,7 @@
 # claude-setup
 
 A questionnaire that adds a shared set of agent rules to an existing Claude Code and Codex setup.
-It merges; it does not replace. macOS and Linux, bash 3.2 or newer.
+It merges; it does not replace, and assumes Claude Code and Codex are already set up (a missing `~/.claude` or `~/.codex` is skipped, not created). macOS and Linux, bash 3.2 or newer.
 
 ## Use
 
