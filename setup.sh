@@ -141,7 +141,7 @@ ask AGENT_GIT "Git access for the agent (readonly/ask)" "readonly"
 ask_yes_no CLOUD_GUARDRAIL "Add guardrails against mutating cloud or remote state" "yes"
 ask_yes_no WORKFLOW_RULES "Add workflow rules (interview first, shared vocabulary, small steps)" "yes"
 ask_yes_no TDD "Add the test-first rule" "yes"
-ask_yes_no MATT_CHECK "Add the Matt Pocock repo-setup reminder" "$extras_default"
+ask_yes_no MATT_CHECK "Add the repo-setup reminder" "$extras_default"
 ask_yes_no WRITE_SETTINGS "Add the status line to Claude settings" "$extras_default"
 
 if [ "$dry_run" = false ]; then
@@ -187,7 +187,7 @@ RULES
     if [ "$MATT_CHECK" = yes ]; then
         cat <<'RULES'
 ## Repo Setup Check
-- At the start of work in a git repo, check whether `docs/agents/issue-tracker.md` exists. If it is missing, remind me once that `/setup-matt-pocock-skills` has not been run here and offer to run it. Continue with my request whichever way I answer, and leave repos that are not git repos alone.
+- At the start of work in a git repo, check whether `docs/agents/issue-tracker.md` exists. If it is missing, remind me once that `/setup-skills` has not been run here and offer to run it. Continue with my request whichever way I answer, and leave repos that are not git repos alone.
 RULES
     fi
 

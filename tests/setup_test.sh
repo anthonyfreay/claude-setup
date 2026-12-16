@@ -46,7 +46,7 @@ check "claude rules are written" contains "$HOME/.claude/CLAUDE.md" "BEGIN claud
 check "codex rules are written" contains "$HOME/.codex/AGENTS.md" "BEGIN claude-setup"
 check "environment names the projects root" contains "$HOME/.claude/CLAUDE.md" "$HOME/Code"
 check "environment names the languages" contains "$HOME/.claude/CLAUDE.md" "Go, Terraform"
-check "repo setup check is included" contains "$HOME/.claude/CLAUDE.md" "setup-matt-pocock-skills"
+check "repo setup check is included" contains "$HOME/.claude/CLAUDE.md" "/setup-skills"
 check "cloud guardrail is included" contains "$HOME/.claude/CLAUDE.md" "terraform apply"
 check "hold-unless-explicit rule is included" contains "$HOME/.claude/CLAUDE.md" "unless I explicitly ask for it in that message"
 check "suggested replies rule is included" contains "$HOME/.claude/CLAUDE.md" "suggested replies"
@@ -96,7 +96,7 @@ export CLAUDE_SETUP_MANAGED_PATHS="$sandbox/managed/managed-settings.json"
 sed -i '' '/MATT_CHECK/d;/WRITE_SETTINGS/d' "$answers"
 run > "$sandbox/managed.txt" 2>&1
 check "managed environment is detected" contains "$sandbox/managed.txt" "Managed configuration"
-check "repo setup check defaults to off when managed" absent "$HOME/.claude/CLAUDE.md" "setup-matt-pocock-skills"
+check "repo setup check defaults to off when managed" absent "$HOME/.claude/CLAUDE.md" "/setup-skills"
 check "managed files are untouched" [ "$(cat "$sandbox/managed/managed-settings.json")" = "{}" ]
 
 # Status line settings are added, not overwritten
