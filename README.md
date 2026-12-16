@@ -41,12 +41,20 @@ Devin has no file the script can write to; include `devin` in the agents answer 
 
     ./install.sh --dry-run   # show what would change
     ./install.sh             # safe to run again
+    ./install.sh --extras    # also the tools in Brewfile.extras
 
-Installs the tools in `Brewfile` (asking first if Homebrew itself is missing), Oh My Zsh with
-Powerlevel10k and two plugins, and links the files in `home/`: zsh, prompt and Ghostty config. A file
-it would replace is moved to `~/.config/claude-setup/backups/`. Put settings for one machine in
-`~/.zshrc.local`. On a new Mac, cloning this repository needs the Xcode command line tools
-(`xcode-select --install`).
+It runs these steps, asking before it downloads Homebrew or Claude Code:
+
+1. Installs the tools in `Brewfile`, then Oh My Zsh with Powerlevel10k and two plugins.
+2. Links the zsh, prompt and Ghostty files in `home/`.
+3. Includes `home/gitconfig` from your `~/.gitconfig` and asks for a name and email if none is set.
+4. Adds `home/claude-settings.json` to your Claude settings (your own values win), the `swift-lsp`
+   plugin, and the skills from `skills-library`, cloned next to this repository.
+5. Runs `setup.sh` for the agent rules.
+
+A file it would replace or edit is saved in `~/.config/claude-setup/backups/` first. Put settings for
+one machine in `~/.zshrc.local`. On a new Mac, cloning this repository needs the Xcode command line
+tools (`xcode-select --install`).
 
 ## Privacy
 

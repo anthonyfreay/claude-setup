@@ -1,0 +1,13 @@
+# Installed with ./install.sh --extras
+brew "azure-cli"
+brew "cocoapods"
+brew "ffmpeg"
+brew "git-filter-repo"
+brew "imagemagick"
+brew "jpeg-xl"
+brew "lua"
+brew "luajit"
+cask "hiddenbar"
+cask "mactex-no-gui"
+cask "ngrok"
+cask "sublime-text"
