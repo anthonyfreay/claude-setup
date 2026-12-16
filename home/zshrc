@@ -1,0 +1,28 @@
+# Linked from claude-setup. Put settings for one machine in ~/.zshrc.local.
+
+# Powerlevel10k instant prompt. Keep near the top; anything that needs console input goes above it.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+POWERLEVEL10K_MODE="nerdfont-complete"
+ENABLE_CORRECTION="true"
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+[[ -r $ZSH/oh-my-zsh.sh ]] && source $ZSH/oh-my-zsh.sh
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Keeps PATH free of duplicates, including when this file is sourced again.
+typeset -U path PATH
+export GOPATH="$HOME/Code/go"
+export PYENV_ROOT="$HOME/.pyenv"
+# Later entries win: each one that exists is put in front.
+for directory in /Library/TeX/texbin /usr/local/go/bin "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/python/libexec/bin" "$PYENV_ROOT/bin"; do
+  [[ -d $directory ]] && path=($directory $path)
+done
+unset directory
+(( $+commands[pyenv] )) && eval "$(pyenv init -)"
+path=("$HOME/.local/bin" $path)
+
+[[ ! -r ~/.zshrc.local ]] || source ~/.zshrc.local

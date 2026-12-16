@@ -37,6 +37,17 @@ to off. Your user-level files may still be limited by managed policy; check what
 
 Devin has no file the script can write to; include `devin` in the agents answer to print the rules for pasting.
 
+## Terminal setup (macOS)
+
+    ./install.sh --dry-run   # show what would change
+    ./install.sh             # safe to run again
+
+Installs the tools in `Brewfile` (asking first if Homebrew itself is missing), Oh My Zsh with
+Powerlevel10k and two plugins, and links the files in `home/`: zsh, prompt and Ghostty config. A file
+it would replace is moved to `~/.config/claude-setup/backups/`. Put settings for one machine in
+`~/.zshrc.local`. On a new Mac, cloning this repository needs the Xcode command line tools
+(`xcode-select --install`).
+
 ## Privacy
 
 Answers stay on the device in `~/.config/claude-setup/`. This repository contains no personal data.
@@ -44,3 +55,4 @@ Answers stay on the device in `~/.config/claude-setup/`. This repository contain
 ## Tests
 
     tests/setup_test.sh
+    tests/install_test.sh
